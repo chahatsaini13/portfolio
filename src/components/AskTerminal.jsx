@@ -13,7 +13,17 @@ const SUGGESTIONS = [
 // all models down) the terminal still answers, using plain keyword
 // matching over projects.js. A broken demo is worse than a simple one.
 function localAnswer(q) {
-  const s = q.toLowerCase();
+  const s = q.toLowerCase().trim();
+  if (/^(hi|hii+|hello|hey|heyy+|hola|namaste|yo|sup|good (morning|afternoon|evening))\b/.test(s))
+    return "Hey there! \u2726 So glad you stopped by. I can tell you about Chahat's projects, skills or education. What are you curious about?";
+  if (/\b(thanks|thank you|thx|ty)\b/.test(s))
+    return "Aww, you're welcome! \u2726 Ask me anything else about Chahat's work whenever you like.";
+  if (/\b(how are you|how's it going|hows it going)\b/.test(s))
+    return "I'm doing great, thanks for asking! \u2726 What would you like to know about Chahat's work?";
+  if (/\b(who are you|what are you|your name|who is chahat|about (her|chahat))\b/.test(s))
+    return `I'm a little AI assistant living on Chahat's portfolio. Chahat is a creative AI engineer and a B.Tech student at NSUT who loves building LLM apps, agents and full-stack products. Ask me about her projects or skills!`;
+  if (/\b(bye|goodbye|see you|cya)\b/.test(s))
+    return "Bye for now! \u2726 Thanks for visiting, and feel free to email Chahat anytime.";
   const hit = projects.find(
     (p) =>
       s.includes(p.id) ||
@@ -26,7 +36,7 @@ function localAnswer(q) {
   if (/educat|college|nsut|degree|study/.test(s))
     return `${profile.education.degree} at ${profile.education.school} (${profile.education.years}).`;
   if (/contact|email|hire|reach/.test(s)) return `You can reach Chahat at ${profile.email}.`;
-  return `I only know what's on this site. Try asking about a project, skills, or education — or email ${profile.email}.`;
+  return `Hmm, I'm not sure about that one, but I'd love to help with Chahat's work! Try asking about a project, skills or education — or email ${profile.email}.`;
 }
 
 export default function AskTerminal() {
