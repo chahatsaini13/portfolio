@@ -4,7 +4,7 @@ Hi, I'm Chahat, a B.Tech (Mathematics & Computing) student at NSUT. I'm into LLM
 
 I wanted it to feel like me and not like a template, so it's dark burgundy with rose and blush tones, a few sparkles, and some things to play with.
 
-**Live site:** [add your link here]
+**Live site:** https://chahat-saini.vercel.app
 
 ## What's on it
 
