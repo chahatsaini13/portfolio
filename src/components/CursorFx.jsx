@@ -40,7 +40,7 @@ export default function CursorFx() {
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
     const root = document.documentElement;
-    const CELL = 16; // size of one "pixel" in px — make bigger for chunkier pixels
+    const CELL = 6; // size of one "pixel" in px — make bigger for chunkier pixels
     let w = 0, h = 0, raf = 0, last = null;
     const cells = new Map(); // "cx,cy" -> { cx, cy, life, rgb }
     const target = { x: 0.2, y: 0 }; // cursor position, 0..1
@@ -62,10 +62,10 @@ export default function CursorFx() {
       const rgb = palette(px / w + (Math.random() - 0.5) * 0.12);
       const cx = Math.floor(px / CELL), cy = Math.floor(py / CELL);
       addCell(cx, cy, 1, rgb);
-      for (let dx = -2; dx <= 2; dx++) {
-        for (let dy = -2; dy <= 2; dy++) {
-          if ((dx || dy) && Math.hypot(dx, dy) <= 2.2 && Math.random() < 0.3) {
-            addCell(cx + dx, cy + dy, 0.45 + Math.random() * 0.4, rgb);
+      for (let dx = -1; dx <= 1; dx++) {
+        for (let dy = -1; dy <= 1; dy++) {
+          if ((dx || dy) && Math.hypot(dx, dy) <= 1.5 && Math.random() < 0.12) {
+            addCell(cx + dx, cy + dy, 0.3 + Math.random() * 0.3, rgb);
           }
         }
       }
@@ -77,7 +77,7 @@ export default function CursorFx() {
       target.y = y / h;
       if (last) {
         // fill the gap between mouse events so fast movement leaves no holes
-        const steps = Math.min(60, Math.max(1, Math.ceil(Math.hypot(x - last.x, y - last.y) / CELL)));
+        const steps = Math.min(60, Math.max(1, Math.ceil(Math.hypot(x - last.x, y - last.y) / (CELL * 2))));
         for (let i = 1; i <= steps; i++) {
           stamp(last.x + ((x - last.x) * i) / steps, last.y + ((y - last.y) * i) / steps);
         }
@@ -103,9 +103,9 @@ export default function CursorFx() {
       // 2) draw + fade the pixel trail
       ctx.clearRect(0, 0, w, h);
       for (const [key, c] of cells) {
-        c.life -= 0.016;
+        c.life -= 0.04;
         if (c.life <= 0) { cells.delete(key); continue; }
-        ctx.fillStyle = `rgba(${c.rgb.join(",")},${(Math.min(1, c.life * 0.85)).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${c.rgb.join(",")},${(c.life * 0.55).toFixed(3)})`;
         ctx.fillRect(c.cx * CELL, c.cy * CELL, CELL - 1, CELL - 1); // -1 leaves a thin pixel-grid gap
       }
 
